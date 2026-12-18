@@ -1,0 +1,8 @@
+rail_id,name,currency,fixed_fee_minor,variable_fee_bps,min_fee_minor,max_fee_minor,min_amount_minor,max_amount_minor,daily_capacity_minor,settlement_minutes,active
+EU-INSTANT,EU Instant,EUR,5,10,5,100,100,200000,5000,1,true
+EU-CORE,EU Core,EUR,25,1,25,200,100,5000000,0,240,true
+EU-BATCH,EU Batch,EUR,0,2,0,150,5000,3000000,0,1440,true
+UK-FAST,UK Fast,GBP,15,8,15,120,100,300000,0,3,true
+US-ACH,US ACH,USD,12,3,12,200,100,1000000,0,720,true
+US-WIRE,US Wire,USD,120,0,120,120,100,99999999,0,30,true
+LEGACY-EUR,Legacy EUR,EUR,1,0,1,1,100,1000000,0,600,false

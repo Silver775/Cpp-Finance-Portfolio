@@ -1,0 +1,40 @@
+name: FINROUTE - build and test
+
+on:
+  push:
+    paths:
+      - 'FINROUTE/**'
+      - '.github/workflows/finroute-ci.yml'
+  pull_request:
+    paths:
+      - 'FINROUTE/**'
+      - '.github/workflows/finroute-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  finroute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build gcovr
+
+      - name: Build FINROUTE
+        run: bash ./build.sh
+        working-directory: FINROUTE
+        env:
+          CMAKE_GENERATOR: Ninja
+
+      - name: Run quality gates
+        run: bash ./check.sh
+        working-directory: FINROUTE
+        env:
+          CMAKE_GENERATOR: Ninja

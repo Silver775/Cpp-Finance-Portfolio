@@ -1,0 +1,40 @@
+name: RISKLENS - build and test
+
+on:
+  push:
+    paths:
+      - 'RISKLENS/**'
+      - '.github/workflows/risklens-ci.yml'
+  pull_request:
+    paths:
+      - 'RISKLENS/**'
+      - '.github/workflows/risklens-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  risklens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build gcovr
+
+      - name: Build RISKLENS
+        run: bash ./build.sh
+        working-directory: RISKLENS
+        env:
+          CMAKE_GENERATOR: Ninja
+
+      - name: Run quality gates
+        run: bash ./check.sh
+        working-directory: RISKLENS
+        env:
+          CMAKE_GENERATOR: Ninja

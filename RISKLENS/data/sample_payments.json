@@ -1,0 +1,41 @@
+{
+  "description": "Fictional sample request bodies for POST /evaluations. Use one object at a time with curl.",
+  "samples": [
+    {
+      "name": "allow-low-value-domestic",
+      "idempotencyKey": "sample-allow-1",
+      "body": {
+        "customerId": "CUST-1001",
+        "merchantId": "MER-2001",
+        "amountMinor": 2500,
+        "currency": "EUR",
+        "cardCountry": "DE",
+        "ipCountry": "DE"
+      }
+    },
+    {
+      "name": "review-new-customer-cross-border",
+      "idempotencyKey": "sample-review-1",
+      "body": {
+        "customerId": "CUST-1002",
+        "merchantId": "MER-2002",
+        "amountMinor": 60000,
+        "currency": "EUR",
+        "cardCountry": "DE",
+        "ipCountry": "FR"
+      }
+    },
+    {
+      "name": "decline-new-customer-high-amount-cross-border",
+      "idempotencyKey": "sample-decline-1",
+      "body": {
+        "customerId": "CUST-1003",
+        "merchantId": "MER-2003",
+        "amountMinor": 150000,
+        "currency": "USD",
+        "cardCountry": "US",
+        "ipCountry": "NG"
+      }
+    }
+  ]
+}

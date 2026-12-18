@@ -1,0 +1,43 @@
+# CMake and compiler build output
+build/
+build-*/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+Makefile.cmake
+*.o
+*.obj
+*.a
+*.lib
+*.exe
+*.gcno
+*.gcda
+*.gcov
+*.profraw
+*.profdata
+coverage.txt
+coverage.xml
+coverage.html
+coverage.*.html
+
+# Runtime output (keep directories in Git)
+**/output/*
+!**/output/.gitkeep
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE and editor files
+.idea/
+*.iml
+.vscode/
+.vs/
+.cache/
+compile_commands.json
+
+# OS files
+.DS_Store
+Thumbs.db
