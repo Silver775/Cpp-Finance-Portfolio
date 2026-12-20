@@ -332,7 +332,13 @@ void HttpServer::stop() {
     stopRequested_.store(true);
     const std::uintptr_t handle = listenSocket_.exchange(kInvalidSocket);
     if (handle != kInvalidSocket) {
-        close_native(native(handle));
+        const NativeSocket socket = native(handle);
+#ifndef _WIN32
+        // On POSIX, close() does not reliably wake a thread blocked in accept();
+        // shutdown() makes accept() return immediately with an error.
+        ::shutdown(socket, SHUT_RDWR);
+#endif
+        close_native(socket);
     }
 }
 
